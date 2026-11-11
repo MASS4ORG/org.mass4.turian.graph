@@ -1,0 +1,8 @@
+{
+  "__TypeId": "ca028d68-85a9-5f3d-ad2f-c54db757d6fa",
+  "Name": "Turian.Engine.Graph",
+  "RootNamespace": "Turian.Engine.Graph",
+  "Id": "a4e617bf-d328-4a22-824b-2a71ab781699",
+  "EditorOnly": false,
+  "AllowUnsafeCode": false
+}

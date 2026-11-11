@@ -1,0 +1,35 @@
+{
+  "id": "org.mass4.turian.graph",
+  "version": "1.1.0",
+  "displayName": "Graph",
+  "description": "Node graph assets, the session's graph types and per-entity graph instances on the fixed tick.",
+  "author": "MASS4",
+  "license": "MPL-2.0",
+  "categories": ["turian:gameplay"],
+  "keywords": ["graph", "node-graph", "state-machine", "visual-scripting"],
+  "nuget": {
+    "MASS4.StableIdentity": "1.0.1",
+    "MASS4.Graph": "1.2.0",
+    "MASS4.Graph.Control": "1.2.0",
+    "MASS4.Graph.Dataflow": "1.2.0",
+    "MASS4.Graph.Interpreter": "1.2.0",
+    "MASS4.Graph.State": "1.2.0"
+  },
+  "roles": {
+    "source": "Brick~/Source",
+    "tests": "Brick~/Tests",
+    "precast": "Brick~/Precast",
+    "bake": "Brick~/Bake"
+  },
+  "exclude": [
+    "Brick~/Tests",
+    ".github",
+    ".gitignore",
+    ".local",
+    ".script-*.py",
+    ".script-*.cs",
+    ".script-*.sh",
+    ".script-*.ps1"
+  ],
+  "bake": "auto"
+}

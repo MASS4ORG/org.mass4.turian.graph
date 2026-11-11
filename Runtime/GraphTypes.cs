@@ -1,0 +1,88 @@
+namespace Turian.Engine.Graph;
+
+/// <summary>
+/// The session's graph types: one registry and one set of dataflow, control and state semantics composed from every
+/// <see cref="IGraphTypeModule"/> registered as a service, and the compiled instances of each graph asset in use.
+/// Graph bricks contribute types with <c>services.AddSingleton&lt;IGraphTypeModule, TheirModule&gt;()</c>.
+/// </summary>
+public sealed class GraphTypes
+{
+    readonly Dictionary<StableId, GraphInstances> compiled = [];
+    readonly IGraphDependencyRegistrar[] registrars;
+
+    /// <summary>
+    /// Composes the built-in types and <paramref name="modules"/>, binding each module type once. The
+    /// <paramref name="registrars"/> register each asset's dependencies before it loads.
+    /// </summary>
+    /// <exception cref="ArgumentException">Two modules register or bind the same identity.</exception>
+    public GraphTypes(IEnumerable<IGraphTypeModule> modules, IEnumerable<IGraphDependencyRegistrar>? registrars = null)
+    {
+        ArgumentNullException.ThrowIfNull(modules);
+        this.registrars = [.. registrars ?? []];
+        DataflowNodes.Register(Registry);
+        StateNodes.Register(Registry);
+        foreach (var module in modules.DistinctBy(static module => module.GetType()))
+        {
+            Registry.Add(module);
+            (module as IDataflowModule)?.ConfigureDataflow(Dataflow);
+            (module as IControlModule)?.ConfigureControl(Control);
+            (module as IStateModule)?.ConfigureState(State);
+        }
+        Interpreter = new GraphInterpreter(Dataflow, Control, State);
+    }
+
+    /// <summary>Every node, port, signal and annotation type graphs in this session resolve against.</summary>
+    public GraphTypeRegistry Registry { get; } = new();
+
+    /// <summary>Dataflow value types and node behaviors of every module.</summary>
+    public DataflowSemantics Dataflow { get; } = new();
+
+    /// <summary>Control node behaviors of every module.</summary>
+    public ControlSemantics Control { get; } = new();
+
+    /// <summary>State and transition behaviors of every module.</summary>
+    public StateSemantics State { get; } = new();
+
+    /// <summary>The backend graphs compile with.</summary>
+    public GraphInterpreter Interpreter { get; }
+
+    /// <summary>
+    /// Returns the compiled instances of <paramref name="asset"/>, loading and compiling it on first use. Every caller
+    /// for the same graph shares one instance buffer. Null when loading or compiling reported errors.
+    /// </summary>
+    public GraphInstances? Instances(GraphAsset asset, out IReadOnlyList<Diagnostic> diagnostics)
+    {
+        ArgumentNullException.ThrowIfNull(asset);
+        if (compiled.TryGetValue(asset.GraphId, out var existing))
+        {
+            diagnostics = [];
+            return existing;
+        }
+
+        foreach (var dependency in asset.Dependencies.OfType<DataAsset>())
+        {
+            foreach (var registrar in registrars)
+            {
+                registrar.Register(dependency, Registry);
+            }
+        }
+
+        var loaded = asset.Load(Registry);
+        if (loaded.Document is not { } document || loaded.Diagnostics.Any(static d => d.Severity == DiagnosticSeverity.Error))
+        {
+            diagnostics = loaded.Diagnostics;
+            return null;
+        }
+
+        var result = Interpreter.Compile(document);
+        diagnostics = [.. loaded.Diagnostics, .. result.Diagnostics];
+        if (result.Graph is not { } graph)
+        {
+            return null;
+        }
+
+        var instances = new GraphInstances(document, graph);
+        compiled.Add(asset.GraphId, instances);
+        return instances;
+    }
+}

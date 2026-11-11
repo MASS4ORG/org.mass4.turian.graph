@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Version>0.1.0</Version>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <RootNamespace>Turian.Engine.Graph</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Turian.Graph.Tests"/>
+    </ItemGroup>
+
+    <!-- Internal libraries -->
+    <ItemGroup>
+        <ProjectReference Include="$(TurianDir)Turian/Engine/Core/Turian.Engine.Core.csproj"/>
+    </ItemGroup>
+
+    <!-- The interpreter brings the MASS4.Graph core, semantics and identity packages; a local checkout overrides them. -->
+    <ItemGroup Condition="'$(GraphLocalPath)' != ''">
+        <ProjectReference Include="$(GraphLocalPath)/Graph.Interpreter/Graph.Interpreter.csproj"/>
+    </ItemGroup>
+    <ItemGroup Condition="'$(GraphLocalPath)' == ''">
+        <PackageReference Include="MASS4.Graph.Interpreter" Version="1.*"/>
+    </ItemGroup>
+
+    <!-- The brick ships its assembly prebuilt in Brick~/Precast/lib; games and the editor load it from there. -->
+    <Target Name="PrecastRuntimeAssemblies" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BrickDir)Brick~/Precast/lib"/>
+    </Target>
+
+    <ItemGroup>
+        <Compile Include="../../../Runtime/**/*.cs" />
+    </ItemGroup>
+</Project>
