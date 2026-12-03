@@ -1,0 +1,13 @@
+{
+  "__TypeId": "ca028d68-85a9-5f3d-ad2f-c54db757d6fa",
+  "Name": "Turian.Editor.Graph",
+  "RootNamespace": "Turian.Editor.Graph",
+  "Id": "089c6135-a59a-414f-ac09-0317e111db46",
+  "EditorOnly": true,
+  "AllowUnsafeCode": false,
+  "References": [
+    {
+      "AssetId": "a4e617bf-d328-4a22-824b-2a71ab781699"
+    }
+  ]
+}

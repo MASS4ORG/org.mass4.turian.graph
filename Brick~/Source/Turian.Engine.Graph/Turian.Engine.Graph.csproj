@@ -18,12 +18,13 @@
         <ProjectReference Include="$(TurianDir)Turian/Engine/Core/Turian.Engine.Core.csproj"/>
     </ItemGroup>
 
-    <!-- The interpreter brings the MASS4.Graph core, semantics and identity packages; a local checkout overrides them. -->
     <ItemGroup Condition="'$(GraphLocalPath)' != ''">
         <ProjectReference Include="$(GraphLocalPath)/Graph.Interpreter/Graph.Interpreter.csproj"/>
     </ItemGroup>
-    <ItemGroup Condition="'$(GraphLocalPath)' == ''">
-        <PackageReference Include="MASS4.Graph.Interpreter" Version="1.*"/>
+
+    <ItemGroup>
+        <PackageReference Include="MASS4.Attributes" Version="7.4.0"/>
+        <PackageReference Include="MASS4.Graph.Interpreter" Version="1.*" Condition="'$(GraphLocalPath)' == ''"/>
     </ItemGroup>
 
     <!-- The brick ships its assembly prebuilt in Brick~/Precast/lib; games and the editor load it from there. -->

@@ -7,13 +7,19 @@
   "license": "MPL-2.0",
   "categories": ["turian:gameplay"],
   "keywords": ["graph", "node-graph", "state-machine", "visual-scripting"],
+  "presentation": {
+    "images": [
+      { "path": "cover.png", "caption": "Graph: Node graph assets and per-entity runners" }
+    ]
+  },
   "nuget": {
     "MASS4.StableIdentity": "1.0.1",
     "MASS4.Graph": "1.2.0",
     "MASS4.Graph.Control": "1.2.0",
     "MASS4.Graph.Dataflow": "1.2.0",
     "MASS4.Graph.Interpreter": "1.2.0",
-    "MASS4.Graph.State": "1.2.0"
+    "MASS4.Graph.State": "1.2.0",
+    "MASS4.Guinevere.Graphs": "7.4.0"
   },
   "roles": {
     "source": "Brick~/Source",
