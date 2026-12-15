@@ -66,6 +66,13 @@ public sealed partial class GraphWorkspaceDocument
         View = next;
         if (next is not null)
         {
+            next.NodeTitle = node => GraphNodeTitle.Describe(next.Editor.Document, node);
+            next.Canvas.ShowMinimap = true;
+            foreach (var decorator in GraphViewDecorators.All)
+            {
+                decorator.Decorate(next, host.Types);
+            }
+
             next.Editor.Document.Changed += OnGraphChanged;
         }
     }

@@ -8,7 +8,11 @@ namespace Turian.Engine.Graph;
 [CreateAssetMenu(fileName: "New Graph.dataasset", path: "Graph/Graph")]
 public sealed class GraphAsset : DataAsset
 {
-    /// <summary>The document in MASS4.Graph JSON, including its default-view layout; null for a new, empty graph.</summary>
+    /// <summary>
+    /// The document in MASS4.Graph JSON, including its default-view layout; null for a new, empty graph. Hidden from the
+    /// Inspector: the graph editor is where it is read and written.
+    /// </summary>
+    [Hide]
     public JsonObject? Document { get; set; }
 
     /// <summary>

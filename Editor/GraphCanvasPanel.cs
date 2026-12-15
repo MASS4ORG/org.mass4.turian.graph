@@ -63,6 +63,11 @@ public sealed class GraphCanvasPanel(AssetWorkspace workspace, string documentId
                 gui.DrawText(string.Join("; ", view.Diagnostics.Select(static d => $"{d.Id}: {d.Message}")));
             }
 
+            if (document.SaveErrors.Count > 0)
+            {
+                gui.DrawText("Not built: " + string.Join("; ", document.SaveErrors));
+            }
+
             using var host = gui.Node().Expand().Enter();
             view.Canvas.ProcessInput(gui);
             view.Draw(gui, CanvasId);
@@ -87,10 +92,29 @@ public sealed class GraphCanvasPanel(AssetWorkspace workspace, string documentId
             document.Redo();
         }
 
-        if (gui.Button("Frame all", id: "graph/frame-all"))
+        if (gui.Button("Frame all", id: "graph/frame-all") && document.View is { } view)
         {
-            document.View?.Canvas.FitAll();
+            FrameAll(view.Canvas);
         }
+    }
+
+    // Frames the content, but never zooms in past 100% and never out to where node labels stop showing.
+    static void FrameAll(GraphCanvas canvas)
+    {
+        canvas.FitAll();
+        var camera = canvas.Camera;
+        var zoom = Math.Clamp(camera.Zoom, canvas.CompactZoom, 1);
+        if (zoom == camera.Zoom)
+        {
+            return;
+        }
+
+        // FitAll centred the content, so the centre of the visible area stays the same at the new zoom.
+        var visible = canvas.VisibleBounds;
+        var center = visible.Center;
+        var width = visible.Width * camera.Zoom / zoom;
+        var height = visible.Height * camera.Zoom / zoom;
+        camera.SetView(new(center.X - width / 2, center.Y - height / 2), zoom);
     }
 
     // Adds the chosen node at the canvas origin; the author moves it from there.

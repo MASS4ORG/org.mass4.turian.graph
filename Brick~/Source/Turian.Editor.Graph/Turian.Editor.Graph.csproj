@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Version>1.1.0</Version>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <RootNamespace>Turian.Editor.Graph</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="$(TurianDir)Gaya/Gaya.Sdk/Gaya.Sdk.csproj"/>
+        <PackageReference Include="MASS4.Guinevere.Graphs" Version="7.4.0"/>
+        <ProjectReference Include="$(TurianDir)Turian/Editor/Core/Turian.Editor.Core.csproj"/>
+        <ProjectReference Include="../Turian.Engine.Graph/Turian.Engine.Graph.csproj"/>
+    </ItemGroup>
+
+    <!-- The brick ships this assembly prebuilt in Brick~/Precast/editor, which only the editor loads. -->
+    <Target Name="PrecastEditorAssembly" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BrickDir)Brick~/Precast/editor"/>
+    </Target>
+
+    <ItemGroup>
+        <Compile Include="../../../Editor/**/*.cs" />
+    </ItemGroup>
+</Project>

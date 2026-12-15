@@ -9,6 +9,7 @@ public sealed class GraphTypes
 {
     readonly Dictionary<StableId, GraphInstances> compiled = [];
     readonly IGraphDependencyRegistrar[] registrars;
+    readonly List<IGraphLowering> lowerings = [];
 
     /// <summary>
     /// Composes the built-in types and <paramref name="modules"/>, binding each module type once. The
@@ -27,8 +28,25 @@ public sealed class GraphTypes
             (module as IDataflowModule)?.ConfigureDataflow(Dataflow);
             (module as IControlModule)?.ConfigureControl(Control);
             (module as IStateModule)?.ConfigureState(State);
+            if (module is IGraphLowering lowering)
+            {
+                lowerings.Add(lowering);
+            }
         }
         Interpreter = new GraphInterpreter(Dataflow, Control, State);
+    }
+
+    /// <summary>Applies every module's lowering, in registration order, to the document the interpreter compiles.</summary>
+    /// <param name="document">The authored document.</param>
+    public GraphDocument Lower(GraphDocument document)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        foreach (var lowering in lowerings)
+        {
+            document = lowering.Lower(document);
+        }
+
+        return document;
     }
 
     /// <summary>Every node, port, signal and annotation type graphs in this session resolve against.</summary>
@@ -74,14 +92,15 @@ public sealed class GraphTypes
             return null;
         }
 
-        var result = Interpreter.Compile(document);
+        var lowered = Lower(document);
+        var result = Interpreter.Compile(lowered);
         diagnostics = [.. loaded.Diagnostics, .. result.Diagnostics];
         if (result.Graph is not { } graph)
         {
             return null;
         }
 
-        var instances = new GraphInstances(document, graph);
+        var instances = new GraphInstances(lowered, graph);
         compiled.Add(asset.GraphId, instances);
         return instances;
     }

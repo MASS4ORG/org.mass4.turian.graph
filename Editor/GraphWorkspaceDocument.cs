@@ -7,6 +7,7 @@ namespace Turian.Editor.Graph;
 public sealed partial class GraphWorkspaceDocument : IWorkspaceDocument
 {
     readonly GraphEditorHost host;
+    IReadOnlyList<string> saveErrors = [];
     readonly IDocumentHistory history;
     readonly string path;
     GraphAsset asset;
@@ -42,7 +43,11 @@ public sealed partial class GraphWorkspaceDocument : IWorkspaceDocument
     public string? SourcePath => path;
 
     /// <summary>Whether the view has edits the file does not have yet.</summary>
-    public bool IsDirty => batchOpen || snapshot != savedJson;
+    public bool IsDirty => batchOpen || !SameContent(snapshot, savedJson);
+
+    // Undo can re-serialize the same graph with its keys in another order, which is not an edit; compare the parsed content.
+    static bool SameContent(string a, string b) =>
+        a == b || (a.Length > 0 && b.Length > 0 && JsonNode.DeepEquals(JsonNode.Parse(a), JsonNode.Parse(b)));
 
     /// <inheritdoc />
     public bool IsReadOnly { get; }
@@ -63,6 +68,9 @@ public sealed partial class GraphWorkspaceDocument : IWorkspaceDocument
     /// <inheritdoc />
     public event Action? Changed;
 
+    /// <summary>What the save hooks reported on the last save: derived files that could not be written.</summary>
+    public IReadOnlyList<string> SaveErrors => saveErrors;
+
     /// <inheritdoc />
     public DocumentSaveResult Save(bool overwrite = false)
     {
@@ -82,6 +90,7 @@ public sealed partial class GraphWorkspaceDocument : IWorkspaceDocument
         }
 
         CommitEdits();
+        saveErrors = [];
         try
         {
             asset.Document = JsonNode.Parse(snapshot)!.AsObject();
@@ -94,6 +103,7 @@ public sealed partial class GraphWorkspaceDocument : IWorkspaceDocument
 
         savedJson = snapshot;
         diskWriteTime = File.GetLastWriteTimeUtc(path);
+        saveErrors = host.RunSaveHooks(path, asset);
         Changed?.Invoke();
         return DocumentSaveResult.Saved;
     }

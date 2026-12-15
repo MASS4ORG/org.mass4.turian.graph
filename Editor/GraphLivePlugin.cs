@@ -26,6 +26,8 @@ public sealed class GraphLivePlugin : ILivePlugin
             withdrawals.Add(() => context.Panels.Remove(GraphCanvasPanel.PanelId));
             withdrawals.Add(context.Services.GetRequiredService<WorkspaceDocumentKindRegistry>()
                 .Add(new GraphDocumentKind(host)).Dispose);
+            withdrawals.Add(context.Services.GetRequiredService<InspectorSourceCatalog>()
+                .Add(new GraphAssetInspector(context.Services.GetRequiredService<AssetOpenService>())).Dispose);
         }
         catch
         {
