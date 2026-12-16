@@ -14,11 +14,11 @@
   },
   "nuget": {
     "MASS4.StableIdentity": "1.0.1",
-    "MASS4.Graph": "1.2.0",
-    "MASS4.Graph.Control": "1.2.0",
-    "MASS4.Graph.Dataflow": "1.2.0",
-    "MASS4.Graph.Interpreter": "1.2.0",
-    "MASS4.Graph.State": "1.2.0",
+    "MASS4.Graph": "1.3.0",
+    "MASS4.Graph.Control": "1.3.0",
+    "MASS4.Graph.Dataflow": "1.3.0",
+    "MASS4.Graph.Interpreter": "1.3.0",
+    "MASS4.Graph.State": "1.3.0",
     "MASS4.Guinevere.Graphs": "7.4.0"
   },
   "roles": {
