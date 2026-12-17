@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.0]
+
 - Added: `GraphSaveHooks`, so a brick's editor code can run work after a graph save.
 - Added: `GraphTypeModules` and `GraphViewDecorators`, so a brick's editor code can add node types and decorate the graph view.
 - Added: `IGraphLowering` and `GraphTypes.Lower`, which rewrite a document before it compiles; `Instances` compiles the lowered form.
