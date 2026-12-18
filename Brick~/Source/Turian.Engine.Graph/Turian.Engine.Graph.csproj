@@ -23,7 +23,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="MASS4.Attributes" Version="7.4.0"/>
+        <PackageReference Include="MASS4.Attributes" Version="7.*"/>
         <PackageReference Include="MASS4.Graph.Interpreter" Version="1.*" Condition="'$(GraphLocalPath)' == ''"/>
     </ItemGroup>
 

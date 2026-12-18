@@ -19,8 +19,7 @@
     <ItemGroup>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14"/>
         <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0"/>
-        <!-- The engine core under test builds against Attributes 7.5.0, the Studio host's version. -->
-        <PackageReference Include="MASS4.Attributes" Version="7.5.0"/>
+        <PackageReference Include="MASS4.Attributes" Version="7.*"/>
         <PackageReference Include="xunit.v3" Version="4.0.2"/>
     </ItemGroup>
 
