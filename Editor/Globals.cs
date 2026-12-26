@@ -3,6 +3,7 @@ global using System.Collections.Generic;
 global using System.IO;
 global using System.Linq;
 global using System.Text.Json.Nodes;
+global using Gaya.Sdk;
 global using Guinevere;
 global using Guinevere.Graphs;
 global using MASS4.Graph;

@@ -23,7 +23,7 @@ public sealed partial class GraphWorkspaceDocument : IWorkspaceDocument
         ArgumentNullException.ThrowIfNull(context);
         this.host = host ?? throw new ArgumentNullException(nameof(host));
         path = context.SourcePath;
-        Id = context.AssetId.ToString();
+        Id = context.DocumentId;
         IsReadOnly = context.IsReadOnly;
         history = context.History;
         asset = ReadAsset();
@@ -61,6 +61,12 @@ public sealed partial class GraphWorkspaceDocument : IWorkspaceDocument
 
     /// <summary>The editable view of the graph; null while <see cref="OpenError"/> is set.</summary>
     public GraphDocumentView? View { get; private set; }
+
+    /// <summary>
+    /// The asset behind the view. A domain editor adds to its dependencies together with a graph edit, which the next
+    /// save writes.
+    /// </summary>
+    public GraphAsset Asset => asset;
 
     /// <summary>Whether the tab closed, which releases the view.</summary>
     public bool IsDisposed => disposed;

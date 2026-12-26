@@ -1,5 +1,3 @@
-using Gaya.Sdk;
-
 namespace Turian.Editor.Graph;
 
 /// <summary>
@@ -38,7 +36,7 @@ public sealed class GraphCanvasPanel(AssetWorkspace workspace, string documentId
         {
             if (document.OpenError is { } error)
             {
-                gui.DrawText(error);
+                Message(gui, error);
                 return;
             }
 
@@ -55,17 +53,17 @@ public sealed class GraphCanvasPanel(AssetWorkspace workspace, string documentId
 
             if (document.IsReadOnly)
             {
-                gui.DrawText("This graph is read-only.");
+                Message(gui, "This graph is read-only.");
             }
 
             if (view.Diagnostics.Count > 0)
             {
-                gui.DrawText(string.Join("; ", view.Diagnostics.Select(static d => $"{d.Id}: {d.Message}")));
+                Message(gui, string.Join("; ", view.Diagnostics.Select(static d => $"{d.Id}: {d.Message}")));
             }
 
             if (document.SaveErrors.Count > 0)
             {
-                gui.DrawText("Not built: " + string.Join("; ", document.SaveErrors));
+                Message(gui, "Not built: " + string.Join("; ", document.SaveErrors));
             }
 
             using var host = gui.Node().Expand().Enter();
@@ -73,6 +71,9 @@ public sealed class GraphCanvasPanel(AssetWorkspace workspace, string documentId
             view.Draw(gui, CanvasId);
         }
     }
+
+    static void Message(Gui gui, string text) =>
+        gui.DrawText(text, ThemeTokens.Current.Text(12), ThemeTokens.Current.Ink, centerInRect: false);
 
     void Toolbar(Gui gui, GraphWorkspaceDocument document)
     {
