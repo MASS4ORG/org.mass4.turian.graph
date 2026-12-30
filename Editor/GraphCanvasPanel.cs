@@ -73,7 +73,7 @@ public sealed class GraphCanvasPanel(AssetWorkspace workspace, string documentId
     }
 
     static void Message(Gui gui, string text) =>
-        gui.DrawText(text, ThemeTokens.Current.Text(12), ThemeTokens.Current.Ink, centerInRect: false);
+        gui.DrawText(text, color: ThemeTokens.Current.Ink, centerInRect: false);
 
     void Toolbar(Gui gui, GraphWorkspaceDocument document)
     {

@@ -7,7 +7,7 @@ public static class GraphFields
     public static void Label(Gui gui, string text)
     {
         ArgumentNullException.ThrowIfNull(gui);
-        gui.DrawText(text, ThemeTokens.Current.Text(12), ThemeTokens.Current.Ink, centerInRect: false);
+        gui.DrawText(text, color: ThemeTokens.Current.Ink, centerInRect: false);
     }
 
     /// <summary>A number field.</summary>

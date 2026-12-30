@@ -20,7 +20,7 @@
     "MASS4.Graph.Dataflow": "1.4.0",
     "MASS4.Graph.Interpreter": "1.4.0",
     "MASS4.Graph.State": "1.4.0",
-    "MASS4.Guinevere.Graphs": "7.4.0"
+    "MASS4.Guinevere.Graphs": "8.0.0"
   },
   "roles": {
     "source": "Brick~/Source",
