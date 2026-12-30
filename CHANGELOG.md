@@ -4,6 +4,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.0]
+
+- Added: behavior trees run in graphs
+- Added: bool, int, float, vector and object variables, and the Compare, Logic, Math and When nodes
+- Added: node behaviors read the node they run.
+- Added: Graph Properties panel
+- Added: `IGraphSaveHook.BeforeSave`.
+- Changed: the dependencies of graphs that a graph depends on are registered too.
+- Fixed: a node behavior can stop its own runner or evaluate another one during a tick.
+
+## [1.4.0]
+
 - Fixed: graph assets load in NativeAOT games.
 
 ## [1.3.0]

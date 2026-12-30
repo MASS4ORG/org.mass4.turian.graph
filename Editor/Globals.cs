@@ -7,6 +7,7 @@ global using Gaya.Sdk;
 global using Guinevere;
 global using Guinevere.Graphs;
 global using MASS4.Graph;
+global using MASS4.StableIdentity;
 global using Turian.Editor.Core;
 global using Turian.Engine.Core;
 global using Turian.Engine.Graph;

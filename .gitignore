@@ -10,4 +10,4 @@ obj/
 coverage/
 TestResults/
 .local/
-*.local.props
+*.local.props*

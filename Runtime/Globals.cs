@@ -5,6 +5,7 @@ global using System.Text.Json.Nodes;
 global using System.Text.Json.Serialization;
 global using MASS4.Attributes;
 global using MASS4.Graph;
+global using MASS4.Graph.Behaviour;
 global using MASS4.Graph.Control;
 global using MASS4.Graph.Dataflow;
 global using MASS4.Graph.Interpreter;

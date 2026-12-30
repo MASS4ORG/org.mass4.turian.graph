@@ -16,6 +16,10 @@ public static class GraphNodeTitle
             return node.TypeId == DataflowNodes.Output.Id ? "Output · " + variable.Name : variable.Name;
         }
 
+        if (GraphVariableEdits.Describe(node.Payload) is { } text)
+        {
+            return text;
+        }
         return document.Registry.NodeTypes.TryResolve(node.TypeId, out var type) ? type.DisplayName : "Unknown";
     }
 }

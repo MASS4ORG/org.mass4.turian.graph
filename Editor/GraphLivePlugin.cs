@@ -4,7 +4,7 @@ namespace Turian.Editor.Graph;
 
 /// <summary>
 /// Contributes the graph editor to the running studio while the brick's editor code is loaded: the <c>.dataasset</c>
-/// document kind of graphs and their canvas panel.
+/// document kind of graphs with their canvas and properties panels.
 /// </summary>
 public sealed class GraphLivePlugin : ILivePlugin
 {
@@ -23,6 +23,10 @@ public sealed class GraphLivePlugin : ILivePlugin
             context.Panels.Register(PanelDescriptor.ForDocuments(GraphCanvasPanel.PanelId, "Graph",
                 PanelPlacement.Center, kinds, (_, document) => new GraphCanvasPanel(workspace, document.Id)));
             withdrawals.Add(() => context.Panels.Remove(GraphCanvasPanel.PanelId));
+            context.Panels.Register(PanelDescriptor.ForDocuments(GraphPropertiesPanel.PanelId, "Graph Properties",
+                PanelPlacement.Right, kinds,
+                (_, document) => new GraphPropertiesPanel(workspace, document.Id, host.Database)));
+            withdrawals.Add(() => context.Panels.Remove(GraphPropertiesPanel.PanelId));
             withdrawals.Add(context.Services.GetRequiredService<WorkspaceDocumentKindRegistry>()
                 .Add(new GraphDocumentKind(host)).Dispose);
             withdrawals.Add(context.Services.GetRequiredService<InspectorSourceCatalog>()

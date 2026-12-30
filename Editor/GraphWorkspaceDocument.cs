@@ -96,7 +96,7 @@ public sealed partial class GraphWorkspaceDocument : IWorkspaceDocument
         }
 
         CommitEdits();
-        saveErrors = [];
+        saveErrors = View is { } view ? GraphEditorHost.RunBeforeSave(asset, view.Editor.Document) : [];
         try
         {
             asset.Document = JsonNode.Parse(snapshot)!.AsObject();
@@ -109,7 +109,7 @@ public sealed partial class GraphWorkspaceDocument : IWorkspaceDocument
 
         savedJson = snapshot;
         diskWriteTime = File.GetLastWriteTimeUtc(path);
-        saveErrors = host.RunSaveHooks(path, asset);
+        saveErrors = [.. saveErrors, .. host.RunSaveHooks(path, asset)];
         Changed?.Invoke();
         return DocumentSaveResult.Saved;
     }

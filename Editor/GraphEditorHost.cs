@@ -48,15 +48,26 @@ public sealed class GraphEditorHost
         return new GraphEditorHost(services, services.GetService<AssetDatabase>());
     }
 
+    /// <summary>Lets every <see cref="IGraphSaveHook"/> complete an asset and returns the failures.</summary>
+    public static IReadOnlyList<string> RunBeforeSave(GraphAsset asset, GraphDocument document) =>
+        Run(hook =>
+        {
+            hook.BeforeSave(asset, document);
+            return null;
+        });
+
     /// <summary>Runs every <see cref="IGraphSaveHook"/> for a saved graph and returns the failures.</summary>
-    public IReadOnlyList<string> RunSaveHooks(string path, GraphAsset asset)
+    public IReadOnlyList<string> RunSaveHooks(string path, GraphAsset asset) =>
+        Run(hook => hook.AfterSave(path, asset));
+
+    static List<string> Run(Func<IGraphSaveHook, string?> run)
     {
         var errors = new List<string>();
         foreach (var hook in GraphSaveHooks.All)
         {
             try
             {
-                if (hook.AfterSave(path, asset) is { } error)
+                if (run(hook) is { } error)
                 {
                     errors.Add(error);
                 }
