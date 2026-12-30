@@ -13,7 +13,7 @@
     ]
   },
   "nuget": {
-    "MASS4.StableIdentity": "1.0.1",
+    "MASS4.StableIdentity": "1.1.0",
     "MASS4.Graph": "1.4.0",
     "MASS4.Graph.Behaviour": "1.4.0",
     "MASS4.Graph.Control": "1.4.0",
